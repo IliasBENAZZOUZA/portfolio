@@ -1,0 +1,12 @@
+.warp{position:fixed;inset:0;z-index:1000;pointer-events:none;background:radial-gradient(circle,#1d1e1d,#0e0e0e 60%);box-shadow:inset 0 0 0 4px #d69b24;display:grid;place-items:center;color:#ffe69a;font:800 clamp(30px,7vw,70px) var(--title)}
+.cur{position:fixed;left:0;top:0;z-index:996;width:34px;height:34px;margin:-17px;border:1.5px solid #d69b24;border-radius:50%;pointer-events:none;display:grid;place-items:center;font:700 9px var(--title);color:#0e0e0e;transition:width .25s,height .25s,margin .25s,background .25s}
+.cur.hot{width:58px;height:58px;margin:-29px;background:#ffe69a33}.cur.see{width:66px;height:66px;margin:-33px;background:#ffe69ae6}
+.sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.5}
+.glare{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(circle at var(--gx) var(--gy),#ffe69a3d,transparent 45%)}
+:hover>.glare{opacity:1}
+main input,main textarea{transition:box-shadow .35s,translate .35s}
+main input:focus,main textarea:focus{box-shadow:0 0 0 2px #d69b24,0 8px 26px #d69b2444;translate:0 -3px}
+.plane{position:fixed;z-index:999;font-size:30px;color:#d69b24;pointer-events:none}
+.siteFooter>span span{display:inline-block;white-space:pre;animation:hop 3s ease-in-out infinite}
+@keyframes hop{8%{translate:0 -8px;color:#d69b24}16%{translate:0 0}}
+main{overflow-x:clip}
