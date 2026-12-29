@@ -1,0 +1,36 @@
+.tw{display:inline-block;white-space:nowrap}.tw i{font-style:inherit;opacity:0}.tw i.on{opacity:1}.tw i.caret{box-shadow:3px 0 #d69b24}
+/* skills: one quiet effect */
+.focusTech h2{width:max-content;background:linear-gradient(#d69b24,#ffe69a) 0 100%/100% 3px no-repeat}
+/* project scenes */
+.pj-host{position:relative;overflow:hidden}
+.pj-host>.pj{position:absolute!important;inset:0!important;z-index:2;pointer-events:none;background:none!important;border-radius:inherit;overflow:hidden;transform:none!important}
+.pj svg{position:absolute;inset:0;width:100%;height:100%}
+.pj .pj-tag{position:absolute;left:14px;top:14px;padding:8px 13px;border-radius:99px;background:#0e0e0ee8;border:1px solid #d69b24;color:#ffe69a;font:700 12px var(--title)}
+.pj-route{fill:none;stroke:#ffe69a;stroke-width:4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 6px #d69b24);animation:route 5s ease-in-out infinite}
+@keyframes route{60%,90%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:0}}
+.pj-toast{animation:toast 5s infinite}@keyframes toast{0%,55%{opacity:0;translate:0 14px}65%,95%{opacity:1;translate:0 0}}
+.pj-water{position:absolute;left:0;right:0;bottom:0;height:8%;background:linear-gradient(#5ff0dc77,#0c8f8a99);animation:fill 6s ease-in-out infinite alternate}
+.pj-water::before{content:"";position:absolute;left:0;bottom:100%;width:200%;height:16px;background:radial-gradient(ellipse at 50% 100%,#5ff0dc77 68%,transparent 70%) 0 0/80px 32px;animation:flow2 2s linear infinite}
+@keyframes flow2{to{translate:-80px 0}}@keyframes fill{to{height:42%}}
+.pj-drop{position:absolute;left:50%;top:-24px;width:14px;height:14px;border-radius:0 50% 50% 50%;rotate:45deg;background:#7ff5e4;animation:drop 1.5s ease-in infinite}
+@keyframes drop{to{top:75%;opacity:.2}}
+.pj-corner{position:absolute;width:34px;height:34px;border:solid #ffd261;border-width:3px 0 0 3px;animation:focus 1.6s ease-in-out infinite alternate}
+@keyframes focus{to{scale:.8}}
+.pj-scanline{position:absolute;left:8%;right:8%;height:70px;background:linear-gradient(transparent,#ffd26155),repeating-linear-gradient(90deg,#ffd26133 0 1px,transparent 1px 22px);border-bottom:3px solid #ffd261;box-shadow:0 8px 24px #ffd26166;animation:sc 3s ease-in-out infinite alternate}
+@keyframes sc{from{top:4%}to{top:76%}}
+/* journey */
+.pathList::before,.pathList::after,.pathIcon::before,.pathIcon::after,.dt-road{display:none!important}
+.pathList{position:relative}
+.pathList .pathIcon{position:relative;z-index:2;box-sizing:border-box;border-radius:50%!important;border:2px solid #d69b2466!important;background:#161616!important;clip-path:none!important;outline:0;transition:scale .5s cubic-bezier(.2,1.8,.4,1),box-shadow .4s,border-color .4s}
+.pathList .waypoint{overflow:visible}
+.pathList .waypoint.reached .pathIcon{border-color:#ffe69a!important;scale:1.08;box-shadow:0 0 0 6px #d69b2430,0 0 24px #d69b24aa;color:#ffe69a}
+.waypoint.reached .pathIcon svg{animation:flip .8s}@keyframes flip{from{rotate:y 180deg}}
+.rail{position:absolute;z-index:1;width:3px;margin-left:-1.5px;background:#d69b2433;border-radius:3px}
+.rail b{position:absolute;left:0;top:0;width:100%;background:linear-gradient(#d69b24,#ffe69a);box-shadow:0 0 12px #d69b24}
+.rail b::after{content:"";position:absolute;left:50%;bottom:-7px;width:13px;height:13px;margin-left:-6.5px;border-radius:50%;background:#fff6cf;box-shadow:0 0 0 5px #ffe69a44,0 0 22px 6px #d69b24}
+[data-theme=light] .pathList .pathIcon{background:#fffdf5!important;color:#161616}
+@media(prefers-reduced-motion:reduce){.pj *{animation:none!important}.pj-route{stroke-dashoffset:0}}
+.rail{z-index:0}.pathList .waypoint{z-index:1;transform:none;rotate:none!important}
+.pathList .pathIcon{width:54px;height:54px;mask:none!important;-webkit-mask:none!important;overflow:visible}
+.pathList .fx-edge,.pathList .glare{display:none}
+.pathList .motion-action{overflow:visible!important;border-radius:0!important;clip-path:none!important}.pathList .motion-action::before,.pathList .motion-action::after{display:none!important}

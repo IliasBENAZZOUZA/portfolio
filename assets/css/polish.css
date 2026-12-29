@@ -1,0 +1,43 @@
+@font-face{font-family:NameFont;src:url(../fonts/syne-latin-800-normal.woff2) format("woff2");font-display:swap}
+html body .studioHero .personalName .nameLine{font-family:NameFont,var(--title);font-style:normal;font-weight:800;font-size:clamp(38px,4.2vw,62px);letter-spacing:-.02em;line-height:1.08}
+.studioHero .nameLine:first-child .fx-l{background:linear-gradient(160deg,#ffe69a,#d69b24 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* portrait: no box, no frame on hover */
+html body .studioStage .studioPhoto,html body .studioStage .studioPhoto:hover{background:none;box-shadow:none;border:0;outline:0;rotate:none!important;filter:none}
+html body .studioStage .studioPhoto img,html body .studioStage .studioPhoto:hover img{box-shadow:none;border:0;outline:0;transition:scale .5s,filter .5s}
+html body .studioStage .studioPhoto:hover img{scale:1.035;filter:drop-shadow(0 0 16px #d69b2488)}
+.studioStage::before{content:""!important;position:absolute!important;inset:6% 4%!important;border:0!important;border-radius:50%!important;background:radial-gradient(closest-side,#d69b2455,#2d2e2d55 55%,transparent)!important;z-index:0}
+/* rotating text ring and badges around the portrait */
+.textRing{position:absolute;left:50%;top:48%;width:112%;translate:-50% -50%;pointer-events:none;z-index:0;fill:#d69b24;font:700 15px var(--title);letter-spacing:3px;opacity:.75;animation:fx-spin2 40s linear infinite}
+@keyframes fx-spin2{to{rotate:360deg}}
+.heroBadge{position:absolute;z-index:7;padding:10px 14px;border-radius:14px;border:1px solid #d69b2488;background:#161616e6;color:#e0e0e0;font-size:12px;animation:bob 4s ease-in-out infinite alternate}
+.heroBadge b{display:block;font:800 22px var(--title);color:#ffe69a}
+@keyframes bob{to{translate:0 -10px}}
+.orbitTech{flex-direction:row;min-width:0;gap:7px;padding:6px 12px 6px 6px;border-radius:99px}
+.orbitTech i,.orbitTech i:empty{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#ffe69a,#d69b24);color:#0e0e0e;opacity:1;font:800 11px monospace}
+/* header bar in three zones */
+header .codeBar{justify-content:flex-start}
+.ticker{flex:1;overflow:hidden;margin:0 14px;-webkit-mask:linear-gradient(90deg,transparent,#000000 12%,#000000 88%,transparent);mask:linear-gradient(90deg,transparent,#000000 12%,#000000 88%,transparent)}
+.ticker div{display:inline-block;animation:tick 22s linear infinite;opacity:.65}
+@keyframes tick{to{translate:-50% 0}}
+.codeBar>span{min-width:31ch}.hdrStatus{font-size:12px;color:#e0e0e0}.hdrStatus::before{content:"● ";color:#ffd261;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.2}}
+@media(max-width:800px){.ticker,.hdrStatus{display:none}.codeBar>span{min-width:0}.heroBadge{font-size:10px;padding:6px 9px}.heroBadge b{font-size:16px}.textRing{width:104%}}
+/* hover */
+@media(hover:hover){
+ .pathCards a,.collection .project,.techPanel,.featurePanel,.waypoint,.techResult,.categories button,.studioButton,.tools button,.tags button,.tags a,main img:not(.studioPhoto img){transition:transform .35s cubic-bezier(.2,1.5,.4,1),box-shadow .35s,filter .35s}
+ .pathCards a:hover,.collection .project:hover,.featurePanel:hover,.waypoint:hover{transform:translateY(-7px);box-shadow:0 18px 40px #00000044,0 0 0 1px #d69b24}
+ .techResult:hover,.categories button:hover{transform:translateX(8px);box-shadow:inset 3px 0 #d69b24}
+ .studioButton:hover,.tools button:hover,.tags button:hover,.tags a:hover{transform:translateY(-4px) scale(1.04);box-shadow:0 10px 24px #d69b2455}
+ nav a:hover svg{scale:1.3;rotate:-10deg;transition:.3s}
+}
+/* light mode */
+[data-theme=light] header .codeBar{background:linear-gradient(100deg,#fffdf3,#e6e6e5,#fffdf3) 0/200% 100%;color:#161616;border-color:#d69b24;box-shadow:0 4px 16px #16161614}
+[data-theme=light] .codeBar em,[data-theme=light] .textRing{color:#946508;fill:#946508}
+[data-theme=light] .hdrStatus{color:#161616}[data-theme=light] .codeBar span{border-color:#161616}
+[data-theme=light] .orbitTech,[data-theme=light] .heroBadge{background:#fffdf5;color:#161616;border-color:#d69b24;box-shadow:0 8px 20px #1616161f}
+[data-theme=light] .heroBadge b{color:#946508}
+[data-theme=light] .studioStage::before{background:radial-gradient(closest-side,#f7d66b88,#d2d3d177 60%,transparent)!important}
+[data-theme=light] .studioHero .nameLine:first-child .fx-l{background-image:linear-gradient(160deg,#b98015,#7a5305)}
+.studioHero .studioStage{min-width:min(400px,100%)}.studioStage .textRing{height:auto;aspect-ratio:1}
+@media(min-width:900px){.studioStage .orbitTech{font-size:11px}.studioStage .orbitTech i{width:22px;height:22px}}
+header::before,header::after,header .codeBar::before,header .codeBar::after{display:none!important}

@@ -1,0 +1,118 @@
+/* Motion enhancements for the existing emerald and gold interface. */
+@view-transition { navigation: auto; }
+
+.portraitHalo, .portraitOrbitLight, .heroLight { display: none; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .portraitHalo {
+    display: block; position: absolute; inset: 3%; z-index: -1; border-radius: 50%;
+    background: conic-gradient(transparent 0deg 245deg, #f7d66b00 260deg, #ffe69a 295deg, #d69b2400 325deg, transparent 360deg);
+    mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000000 calc(100% - 2px));
+    animation: haloTurn 13s linear infinite;
+  }
+  .portraitOrbitLight {
+    display: block; position: absolute; inset: 6%; z-index: -1; border-radius: 50%;
+    animation: haloTurn 19s linear infinite reverse;
+  }
+  .portraitOrbitLight::before, .portraitOrbitLight::after {
+    content: ""; position: absolute; width: 6px; height: 6px; border-radius: 50%;
+    background: #ffe69a; box-shadow: 0 0 10px 3px #f7d66b80;
+  }
+  .portraitOrbitLight::before { top: 12%; left: 16%; }
+  .portraitOrbitLight::after { bottom: 9%; right: 20%; width: 4px; height: 4px; }
+  @keyframes haloTurn { to { transform: rotate(360deg); } }
+  .heroLight {
+    display: block; position: absolute; z-index: -1; width: 55%; aspect-ratio: 1;
+    top: -25%; right: 0; border-radius: 50%;
+    background: radial-gradient(ellipse, #30323130, transparent 68%);
+    animation: lightDrift 11s ease-in-out infinite alternate;
+  }
+  @keyframes lightDrift { to { transform: translate(-16%, 35%) scale(1.22); opacity: .5; } }
+  .heroEditorial :is(.heroEyebrow, h2, p, .heroActions, .heroLinks) {
+    animation: introRise .65s cubic-bezier(.16,1,.3,1) both;
+  }
+  .heroEditorial h2 { animation-delay: .12s !important; }
+  .heroEditorial p { animation-delay: .19s !important; }
+  .heroEditorial .heroActions { animation-delay: .26s !important; }
+  .heroEditorial .heroLinks { animation-delay: .33s !important; }
+  @keyframes introRise { from { opacity: .45; transform: translateY(13px); } to { opacity: 1; transform: none; } }
+  .studioButton::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(110deg, transparent 30%, #ffffff77 48%, transparent 65%);
+    transform: translateX(-110%);
+  }
+  .studioButton:is(:hover, :focus-visible)::before { animation: buttonSweep .7s ease-out; }
+  @keyframes buttonSweep { to { transform: translateX(110%); } }
+  ::view-transition-old(root) { animation: pageOut .18s ease-in both; }
+  ::view-transition-new(root) { animation: pageIn .38s cubic-bezier(.2,.75,.2,1) both; }
+  @keyframes pageOut { to { opacity: 0; } }
+  @keyframes pageIn { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: none; } }
+
+  .motion-enter {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity .7s ease, transform .8s cubic-bezier(.16,1,.3,1);
+  }
+  .motion-enter.motion-shown, .motion-enter:focus-within { opacity: 1; transform: none; }
+
+  .motion-action { isolation: isolate; }
+  .motion-ripple {
+    position: absolute; z-index: 3; border-radius: 50%; pointer-events: none;
+    background: radial-gradient(circle, #ffe69a80, #f7d66b25 48%, transparent 72%);
+    transform: translate(-50%, -50%) scale(0);
+    animation: motionRipple .65s cubic-bezier(.16,1,.3,1) both;
+  }
+  @keyframes motionRipple {
+    55% { opacity: .8; }
+    to { opacity: 0; transform: translate(-50%, -50%) scale(1); }
+  }
+  .motion-change { animation: contentSwap .48s cubic-bezier(.16,1,.3,1) both; }
+  @keyframes contentSwap {
+    from { opacity: .55; transform: translateY(10px); filter: blur(2px); }
+    to { opacity: 1; transform: none; filter: none; }
+  }
+  .studioPhoto .portraitDetail {
+    opacity: 0; transform: translateY(12px);
+    transition: opacity .3s ease, transform .45s cubic-bezier(.16,1,.3,1);
+  }
+  .studioPhoto:is(:hover, :focus-visible) .portraitDetail {
+    opacity: 1; transform: translateY(0);
+  }
+  .studioPhoto:is(:hover, :focus-visible) .portraitDetail b {
+    animation: detailIn .5s cubic-bezier(.16,1,.3,1) both;
+  }
+  @keyframes detailIn { from { opacity: 0; transform: translateX(-9px); } to { opacity: 1; transform: none; } }
+  .studioCaption .studioCaptionIcon { transition: transform .4s ease; }
+  .portraitStudio:hover .studioCaptionIcon { transform: rotate(-8deg) scale(1.08); }
+
+  @media (hover: hover) and (pointer: fine) {
+    .motion-card {
+      transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+      transition: transform .45s cubic-bezier(.16,1,.3,1), border-color .3s, box-shadow .3s;
+    }
+    .motion-card:hover { box-shadow: 0 14px 36px var(--glow); }
+  }
+  .brandSeal { transition: filter .3s, transform .4s cubic-bezier(.16,1,.3,1); }
+  .brand:hover .brandSeal { transform: scale(1.08); filter: drop-shadow(0 0 8px #d69b2470); }
+  .viewChoices button[aria-pressed="true"], .featureTabs button[aria-pressed="true"],
+  .categories button[aria-pressed="true"] { animation: selectedGlow .5s ease-out; }
+  @keyframes selectedGlow { from { box-shadow: 0 0 0 4px #f7d66b50; } to { box-shadow: 0 0 0 0 transparent; } }
+}
+
+.studioPhoto .portraitDetail {
+  position: absolute; z-index: 2; bottom: 9px; left: 9px; right: 9px;
+  padding: 12px 14px; border-left: 2px solid #f7d66b;
+  background: linear-gradient(90deg, #0c0c0cf2, #161616e8);
+  color: #f6f2e8; pointer-events: none; opacity: 0;
+}
+.portraitDetail b, .portraitDetail small { display: block; }
+.portraitDetail b { font: 650 16px/1.3 var(--title); }
+.portraitDetail small { color: #f7d66b; font: 500 12px/1.5 var(--body-font), sans-serif; }
+.studioPhoto:is(:hover, :focus-visible) .portraitDetail { opacity: 1; }
+.studioPhoto:focus-visible { outline: 2px solid var(--gold); outline-offset: 6px; }
+@media (hover: none) { .studioPhoto .portraitDetail { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
+  .motion-enter { opacity: 1; transform: none; transition: none; }
+  .motion-ripple { display: none; }
+  .motion-change, .viewChoices button, .featureTabs button, .categories button { animation: none !important; }
+}
